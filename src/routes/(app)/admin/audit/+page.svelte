@@ -4,7 +4,7 @@
 	let logs = [];
 
 	async function loadLogs() {
-		const res = await fetch("http://localhost:8080/api/v1/audit-logs", {
+		const res = await fetch("/api/v1/audit-logs", {
 			credentials: "include"
 		});
 
