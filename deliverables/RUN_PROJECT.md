@@ -2,27 +2,57 @@
 
 Follow these steps to run the system.
 
-## 1 Install dependencies
+---
 
-Backend:
+## 1. Prerequisites
 
-pip install -r backend/requirements.txt
+Make sure you have:
 
-Frontend:
+* Python 3.10+
+* Node.js (v18+)
+* npm
+
+---
+
+## 2. Setup Backend
+
+From the project root:
+
+cd backend
+
+Create environment file:
+
+Copy-Item .env.example .env
+
+Activate virtual environment:
+
+..venv\Scripts\activate
+
+Install dependencies (if needed):
+
+pip install -r requirements.txt
+
+---
+
+## 3. Run Backend
+
+python -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080
+
+Backend will run on:
+
+http://localhost:8080
+
+---
+
+## 4. Setup Frontend
+
+From the project root:
 
 npm install
 
 ---
 
-## 2 Run backend
-
-cd backend
-
-python -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080
-
----
-
-## 3 Run frontend
+## 5. Run Frontend
 
 npm run dev
 
@@ -32,16 +62,16 @@ http://localhost:5173
 
 ---
 
-## 4 Admin panel
+## 6. Admin Panel
 
 Admin pages:
 
-/admin/audit
+* Audit Logs → /admin/audit
+* License Status → /admin/license
 
-/admin/license
+---
 
-## 5 Admin info :
+## 7. Notes
 
-Admin email = abd@gmail.com
-Admin password = 123
-
+* First registered user becomes admin (depending on setup)
+* Make sure backend is running before starting frontend

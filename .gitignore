@@ -1,5 +1,6 @@
 git_backup/
 .venv/
+obe_env/
 node_modules/
 .svelte-kit/
 build/
