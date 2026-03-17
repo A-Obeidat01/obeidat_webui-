@@ -2,8 +2,6 @@
 
 This feature introduces a simple licensing system into Open WebUI.
 
-The goal is to simulate how real SaaS platforms enforce user limits and monitor system activity.
-
 ---
 
 ## Implemented Features
@@ -48,7 +46,7 @@ If the limit is exceeded:
 
 - The request is rejected
 - The user is not created
-- A clear error message is returned
+- A clear error message is returned -> "License user limit reached. Cannot register more users."
 
 ---
 
@@ -98,4 +96,4 @@ Displays license information including:
 
 ## Summary
 
-This feature demonstrates how license validation, audit logging, and admin monitoring can be combined to build a simple but effective access control system similar to those used in production SaaS platforms.
+This feature demonstrates how license validation, audit logging, and admin monitoring can be combined to build a simple but effective access control system .

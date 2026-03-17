@@ -2,7 +2,7 @@
 
 This project extends Open WebUI by introducing a custom **License Enforcement System** combined with **Audit Logging** and **Admin Monitoring** features.
 
-The goal is to simulate real-world SaaS behavior where access is controlled and system activity is tracked for accountability and security.
+Where access is controlled and system activity is tracked for accountability and security.
 
 ---
 
@@ -77,4 +77,4 @@ Displays license information including:
 
 ## Summary
 
-This extension demonstrates how backend validation, logging, and admin interfaces can be combined to implement a simple but effective licensing system similar to production SaaS platforms.
+This extension demonstrates how backend validation, logging, and admin interfaces can be combined to implement a simple but effective licensing system .
