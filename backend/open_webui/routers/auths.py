@@ -615,6 +615,21 @@ async def add_user(form_data: AddUserForm, user=Depends(get_admin_user)):
 
     if Users.get_user_by_email(form_data.email.lower()):
         raise HTTPException(400, detail=ERROR_MESSAGES.EMAIL_TAKEN)
+    if LicenseService.is_user_limit_reached():
+        with get_db() as db:
+            audit_log = AuditLog(
+                event_type="LICENSE_LIMIT_REACHED",
+                user_email=form_data.email.lower(),
+                user_name=form_data.name,
+                details="Blocked admin add-user attempt because license user limit was reached",
+            )
+            db.add(audit_log)
+            db.commit()
+
+        raise HTTPException(
+            status.HTTP_403_FORBIDDEN,
+            detail="License user limit reached. Cannot add more users.",
+        )
 
     try:
         hashed = get_password_hash(form_data.password)
