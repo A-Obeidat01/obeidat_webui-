@@ -1,43 +1,68 @@
 # System Overview
 
-This project extends Open WebUI with a simple license enforcement system.
+This project extends Open WebUI by adding a custom **License Enforcement System** combined with **Audit Logging and Admin Monitoring** features.
 
-## Implemented features
+The goal is to simulate how real SaaS systems control user access and track system activity.
 
-License enforcement
+---
 
-User limits
+## Implemented Features
 
-Audit logging
-
-Admin monitoring pages
+* License enforcement
+* User limit control
+* Audit logging system
+* Admin monitoring pages
 
 ---
 
 ## License Enforcement
 
-The system checks the maximum allowed users before creating a new account.
+The system enforces a maximum number of users based on a local license configuration file.
 
-If the limit is reached the signup is blocked.
+Before creating a new user (via signup or admin panel), the system checks:
+
+* Current number of users
+* Maximum allowed users from the license
+
+If the limit is reached, the system blocks the operation and returns an error.
 
 ---
 
 ## Audit Logging
 
-All important system events are recorded.
+All important system events are recorded in the database.
 
-Examples:
+Examples of logged events:
 
-USER_SIGNUP
+* `USER_SIGNUP`
+* `LICENSE_LIMIT_REACHED`
 
-LICENSE_LIMIT_REACHED
+Each log contains:
+
+* User name
+* Email
+* Event type
+* Details
+* Timestamp
 
 ---
 
 ## Admin Monitoring
 
-Admin pages allow viewing:
+Two new admin pages were added to monitor the system:
 
-Audit logs
+### Audit Logs
 
-License status
+Displays all system activity including:
+
+* User registrations
+* License violations
+
+### License Status
+
+Displays license information such as:
+
+* License name
+* Maximum users
+* Current users
+* License status (Active / Limit Reached)
