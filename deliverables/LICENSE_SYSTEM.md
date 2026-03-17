@@ -1,70 +1,101 @@
 # License Enforcement System – Open WebUI Extension
 
-This feature adds a simple licensing system to Open WebUI.
+This feature introduces a simple licensing system into Open WebUI.
 
-The goal is to simulate how SaaS platforms enforce license limits and track system activity.
+The goal is to simulate how real SaaS platforms enforce user limits and monitor system activity.
 
 ---
 
-# Implemented Features
+## Implemented Features
 
-## 1. License User Limit
+### 1. License User Limit
 
-A license configuration defines the maximum number of users allowed.
+A license configuration file (`license.json`) defines the maximum number of allowed users.
+
+### License Configuration
+
+The license file is located at:
+
+backend/open_webui/license/license.json
 
 Example:
 
-max_users = 5
+{
+  "enabled": true,
+  "max_users": 5,
+  "license_name": "Cyporg Academy Demo License"
+}
 
-When the limit is reached, the system blocks new user registrations.
+Fields:
+
+- enabled: Enables or disables license enforcement
+- max_users: Maximum number of users allowed
+- license_name: Display name in the admin panel
 
 ---
 
-## 2. Signup Validation
+When the limit is reached, the system prevents any additional user registrations.
 
-During signup the backend checks:
+---
+
+### 2. Signup Validation
+
+During user signup, the backend validates:
 
 current_users >= max_users
 
-If the limit is exceeded, the request is rejected.
+If the limit is exceeded:
+
+- The request is rejected
+- The user is not created
+- A clear error message is returned
 
 ---
 
-## 3. Audit Logging
+### 3. Audit Logging
 
-System events are recorded in the database.
+All important system events are recorded in the database for tracking and analysis.
 
-Logged events include:
+#### Logged Events
 
-USER_SIGNUP  
-LICENSE_LIMIT_REACHED
+- USER_SIGNUP
+- LICENSE_LIMIT_REACHED
 
-Each log stores:
+#### Each log entry includes:
 
-- user name
-- email
-- event type
-- details
-- timestamp
+- User ID (if available)
+- User name
+- Email
+- Event type
+- Event details
+- Timestamp
+
+This ensures traceability and visibility of system behavior.
 
 ---
 
-## 4. Admin Monitoring UI
+### 4. Admin Monitoring UI
 
-Two new admin pages were added.
+Two new admin pages provide visibility into system activity and license status.
 
-### Audit Logs
+#### Audit Logs
 
 Displays system activity such as:
 
-- user registrations
-- license violations
+- User registrations
+- Blocked signup attempts due to license limits
 
-### License Status
+#### License Status
 
 Displays license information including:
 
-- license name
-- maximum users
-- current users
-- license status
+- License name
+- Maximum allowed users
+- Current number of users
+- License status (Active / Limit Reached)
+
+---
+
+## Summary
+
+This feature demonstrates how license validation, audit logging, and admin monitoring can be combined to build a simple but effective access control system similar to those used in production SaaS platforms.

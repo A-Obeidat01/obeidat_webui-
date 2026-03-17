@@ -1,6 +1,6 @@
 # Running the Project
 
-Follow these steps to run the system.
+Follow these steps to run the system from a clean clone.
 
 ---
 
@@ -8,9 +8,9 @@ Follow these steps to run the system.
 
 Make sure you have:
 
-* Python 3.10+
-* Node.js (v18+)
-* npm
+- Python 3.11
+- Node.js (v18+)
+- npm
 
 ---
 
@@ -22,25 +22,29 @@ cd backend
 
 Create environment file:
 
-Copy-Item .env.example .env
+Copy-Item ..\.env.example .env
+
+Create virtual environment:
+
+py -3.11 -m venv .venv
 
 Activate virtual environment:
 
-..venv\Scripts\activate
+.\.venv\Scripts\activate
 
-Install dependencies (if needed):
+Install dependencies:
 
 pip install -r requirements.txt
+
+Create backend data folder if it does not exist:
+
+New-Item -ItemType Directory -Force data
 
 ---
 
 ## 3. Run Backend
 
 python -m uvicorn open_webui.main:app --host 0.0.0.0 --port 8080
-
-Backend will run on:
-
-http://localhost:8080
 
 ---
 
@@ -50,15 +54,21 @@ From the project root:
 
 npm install
 
+If the frontend build runs out of memory on Windows PowerShell, use:
+
+$env:NODE_OPTIONS="--max-old-space-size=4096"
+
+Build the frontend:
+
+npm run build
+
 ---
 
-## 5. Run Frontend
+## 5. Access the System
 
-npm run dev
+Open the system from:
 
-Frontend will run on:
-
-http://localhost:5173
+http://localhost:8080
 
 ---
 
@@ -66,12 +76,13 @@ http://localhost:5173
 
 Admin pages:
 
-* Audit Logs → /admin/audit
-* License Status → /admin/license
+- Audit Logs → /admin/audit
+- License Status → /admin/license
 
 ---
 
 ## 7. Notes
 
-* First registered user becomes admin (depending on setup)
-* Make sure backend is running before starting frontend
+- First registered user becomes admin
+- The system uses a local license file to limit the number of users
+- Audit logs record signup activity and license limit violations
